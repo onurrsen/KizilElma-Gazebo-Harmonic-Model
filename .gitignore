@@ -1,0 +1,14 @@
+# Files created by ArduPilot SITL / MAVProxy when sim_vehicle.py is started inside kizilelma/ardupilot
+eeprom.bin
+logs/
+terrain/
+mav.parm
+mav.tlog
+mav.tlog.raw
+
+# Editors and OS
+.vscode/
+.idea/
+*~
+.DS_Store
+__pycache__/

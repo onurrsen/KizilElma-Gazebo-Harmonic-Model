@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <asset>
+    <contributor>
+      <author>KIZILELMA hobi modeli</author>
+      <authoring_tool>Blender 4.2.0 commit date:2024-07-16, commit time:06:20, hash:a51f293548ad</authoring_tool>
+    </contributor>
+    <created>2026-12-27T02:44:00</created>
+    <modified>2026-12-27T02:44:00</modified>
+    <unit name="meter" meter="1"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="collision-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1</color>
+            </emission>
+            <diffuse>
+              <color sid="diffuse">0.95 0.45 0.1 1</color>
+            </diffuse>
+            <reflectivity>
+              <float sid="specular">0.5</float>
+            </reflectivity>
+            <transparent opaque="A_ONE">
+              <color sid="alpha">0 0 0 0.45</color>
+            </transparent>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_images/>
+  <library_materials>
+    <material id="collision-material" name="collision">
+      <instance_effect url="#collision-effect"/>
+    </material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="main_gear_left_col-mesh" name="main_gear_left_col">
+      <mesh>
+        <source id="main_gear_left_col-mesh-positions">
+          <float_array id="main_gear_left_col-mesh-positions-array" count="36">0.004564 -0.0605275 0.1162126 0.0183796 -0.0526507 0.1179694 0.0183796 -0.0376294 0.1234793 0.004564 -0.0304848 0.1272323 -0.0092515 -0.0383616 0.1254755 -0.0092515 -0.0533829 0.1199657 -0.0181214 0.0409897 -0.1605497 -0.0043058 0.0488666 -0.1587929 -0.0043058 0.0638879 -0.153283 -0.0181214 0.0710325 -0.1495299 -0.0319369 0.0631557 -0.1512868 -0.0319369 0.0481343 -0.1567966</float_array>
+          <technique_common>
+            <accessor source="#main_gear_left_col-mesh-positions-array" count="12" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="main_gear_left_col-mesh-normals">
+          <float_array id="main_gear_left_col-mesh-normals-array" count="60">0.49853 -0.79984 -0.33425 0.99705 0.02642 -0.07203 0.49853 0.82627 0.26221 -0.49853 0.79984 0.33425 -0.99705 -0.02642 0.07203 -0.49853 -0.82627 -0.26221 0.07673 -0.34335 0.93607 -0.07673 0.34335 -0.93607 0.49853 -0.79984 -0.33425 0.99705 0.02642 -0.07203 0.49853 0.82627 0.26221 -0.49853 0.79984 0.33425 -0.99705 -0.02642 0.07203 -0.49853 -0.82627 -0.26221 0.07673 -0.34335 0.93607 0.07673 -0.34335 0.93607 0.07673 -0.34335 0.93607 -0.07673 0.34335 -0.93607 -0.07673 0.34335 -0.93607 -0.07673 0.34335 -0.93607</float_array>
+          <technique_common>
+            <accessor source="#main_gear_left_col-mesh-normals-array" count="20" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="main_gear_left_col-mesh-vertices">
+          <input semantic="POSITION" source="#main_gear_left_col-mesh-positions"/>
+        </vertices>
+        <triangles material="collision-material" count="20">
+          <input semantic="VERTEX" source="#main_gear_left_col-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#main_gear_left_col-mesh-normals" offset="1"/>
+          <p>6 0 1 0 0 0 7 1 2 1 1 1 8 2 3 2 2 2 3 3 10 3 4 3 4 4 11 4 5 4 11 5 0 5 5 5 3 6 4 6 5 6 8 7 7 7 11 7 6 8 7 8 1 8 7 9 8 9 2 9 8 10 9 10 3 10 3 11 9 11 10 11 4 12 10 12 11 12 11 13 6 13 0 13 5 14 0 14 3 14 0 15 1 15 3 15 1 16 2 16 3 16 7 17 6 17 11 17 11 18 10 18 9 18 9 19 8 19 11 19</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="Scene">
+      <node id="main_gear_left_col" name="main_gear_left_col" type="NODE">
+        <matrix sid="transform">1 0 0 -0.1047226 0 1 0 0.2092657 0 0 1 0.2007431 0 0 0 1</matrix>
+        <instance_geometry url="#main_gear_left_col-mesh" name="main_gear_left_col">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="collision-material" target="#collision-material"/>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#Scene"/>
+  </scene>
+</COLLADA>

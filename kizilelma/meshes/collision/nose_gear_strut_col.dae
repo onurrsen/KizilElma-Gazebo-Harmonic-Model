@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <asset>
+    <contributor>
+      <author>KIZILELMA hobi modeli</author>
+      <authoring_tool>Blender 4.2.0 commit date:2024-07-16, commit time:06:20, hash:a51f293548ad</authoring_tool>
+    </contributor>
+    <created>2026-12-27T02:44:00</created>
+    <modified>2026-12-27T02:44:00</modified>
+    <unit name="meter" meter="1"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="collision-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1</color>
+            </emission>
+            <diffuse>
+              <color sid="diffuse">0.95 0.45 0.1 1</color>
+            </diffuse>
+            <reflectivity>
+              <float sid="specular">0.5</float>
+            </reflectivity>
+            <transparent opaque="A_ONE">
+              <color sid="alpha">0 0 0 0.45</color>
+            </transparent>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_images/>
+  <library_materials>
+    <material id="collision-material" name="collision">
+      <instance_effect url="#collision-effect"/>
+    </material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="nose_gear_strut_col-mesh" name="nose_gear_strut_col">
+      <mesh>
+        <source id="nose_gear_strut_col-mesh-positions">
+          <float_array id="nose_gear_strut_col-mesh-positions-array" count="36">0.008481 -0.015 0.0871568 0.0214522 -0.0075 0.086453 0.0214522 0.0075 0.086453 0.008481 0.015 0.0871568 -0.0044904 0.0075 0.0878608 -0.0044904 -0.0075 0.0878608 -0.0010028 -0.015 -0.0876137 0.0119685 -0.0075 -0.0883176 0.0119685 0.0075 -0.0883176 -0.0010028 0.015 -0.0876137 -0.0139741 0.0075 -0.0869098 -0.0139741 -0.0075 -0.0869098</float_array>
+          <technique_common>
+            <accessor source="#nose_gear_strut_col-mesh-positions-array" count="12" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="nose_gear_strut_col-mesh-normals">
+          <float_array id="nose_gear_strut_col-mesh-normals-array" count="60">0.49927 -0.86603 -0.02709 0.99853 0 -0.05418 0.49927 0.86603 -0.02709 -0.49926 0.86603 0.02709 -0.99853 0 0.05418 -0.49926 -0.86603 0.02709 0.05419 0 0.99853 -0.05418 0 -0.99853 0.49926 -0.86603 -0.02709 0.99853 0 -0.05418 0.49926 0.86603 -0.02709 -0.49927 0.86603 0.02709 -0.99853 0 0.05418 -0.49927 -0.86603 0.02709 0.05419 0 0.99853 0.05418 0 0.99853 0.05418 0 0.99853 -0.05418 0 -0.99853 -0.05418 0 -0.99853 -0.05418 0 -0.99853</float_array>
+          <technique_common>
+            <accessor source="#nose_gear_strut_col-mesh-normals-array" count="20" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="nose_gear_strut_col-mesh-vertices">
+          <input semantic="POSITION" source="#nose_gear_strut_col-mesh-positions"/>
+        </vertices>
+        <triangles material="collision-material" count="20">
+          <input semantic="VERTEX" source="#nose_gear_strut_col-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#nose_gear_strut_col-mesh-normals" offset="1"/>
+          <p>6 0 1 0 0 0 7 1 2 1 1 1 8 2 3 2 2 2 9 3 4 3 3 3 10 4 5 4 4 4 5 5 6 5 0 5 3 6 4 6 5 6 9 7 8 7 7 7 6 8 7 8 1 8 7 9 8 9 2 9 8 10 9 10 3 10 9 11 10 11 4 11 10 12 11 12 5 12 5 13 11 13 6 13 5 14 0 14 3 14 0 15 1 15 3 15 1 16 2 16 3 16 7 17 6 17 9 17 6 18 11 18 9 18 11 19 10 19 9 19</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="Scene">
+      <node id="nose_gear_strut_col" name="nose_gear_strut_col" type="NODE">
+        <matrix sid="transform">1 0 0 0.9146028 0 1 0 2.77995e-10 0 0 1 0.2328137 0 0 0 1</matrix>
+        <instance_geometry url="#nose_gear_strut_col-mesh" name="nose_gear_strut_col">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="collision-material" target="#collision-material"/>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#Scene"/>
+  </scene>
+</COLLADA>

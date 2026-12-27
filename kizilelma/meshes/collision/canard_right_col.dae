@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <asset>
+    <contributor>
+      <author>KIZILELMA hobi modeli</author>
+      <authoring_tool>Blender 4.2.0 commit date:2024-07-16, commit time:06:20, hash:a51f293548ad</authoring_tool>
+    </contributor>
+    <created>2026-12-27T02:43:59</created>
+    <modified>2026-12-27T02:43:59</modified>
+    <unit name="meter" meter="1"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="collision-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <emission>
+              <color sid="emission">0 0 0 1</color>
+            </emission>
+            <diffuse>
+              <color sid="diffuse">0.95 0.45 0.1 1</color>
+            </diffuse>
+            <reflectivity>
+              <float sid="specular">0.5</float>
+            </reflectivity>
+            <transparent opaque="A_ONE">
+              <color sid="alpha">0 0 0 0.45</color>
+            </transparent>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_images/>
+  <library_materials>
+    <material id="collision-material" name="collision">
+      <instance_effect url="#collision-effect"/>
+    </material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="canard_right_col-mesh" name="canard_right_col">
+      <mesh>
+        <source id="canard_right_col-mesh-positions">
+          <float_array id="canard_right_col-mesh-positions-array" count="30">0.1386225 0.0793302 -0.0125647 0.0693225 0.0803001 -0.006441 -0.0713775 0.079424 -0.0119721 -0.0713775 0.0792363 -0.0131572 0.0693225 0.0783603 -0.0186883 -0.0553775 -0.1468504 0.0232588 -0.0778174 -0.1465063 0.0254317 -0.1233775 -0.1467566 0.0238514 -0.1233775 -0.1469442 0.0226662 -0.0778174 -0.1471946 0.0210859</float_array>
+          <technique_common>
+            <accessor source="#canard_right_col-mesh-positions-array" count="10" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="canard_right_col-mesh-normals">
+          <float_array id="canard_right_col-mesh-normals-array" count="48">0.08886 0.08102 0.99274 -0.03977 0.16431 0.98561 -0.97517 0.21871 -0.03463 -0.0351 -0.14846 -0.9883 0.09726 -0.23403 -0.96735 0 0.98769 -0.15643 0 -0.98769 0.15643 0.09726 0.07635 0.99233 -0.0351 0.1642 0.9858 -0.97517 0.21871 -0.03464 -0.03977 -0.14831 -0.98814 0.08886 -0.22972 -0.96919 0 0.98769 -0.15643 0 0.98769 -0.15644 0 -0.98769 0.15643 0 -0.9877 0.15637</float_array>
+          <technique_common>
+            <accessor source="#canard_right_col-mesh-normals-array" count="16" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="canard_right_col-mesh-vertices">
+          <input semantic="POSITION" source="#canard_right_col-mesh-positions"/>
+        </vertices>
+        <triangles material="collision-material" count="16">
+          <input semantic="VERTEX" source="#canard_right_col-mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#canard_right_col-mesh-normals" offset="1"/>
+          <p>1 0 5 0 0 0 2 1 6 1 1 1 2 2 8 2 7 2 3 3 9 3 8 3 4 4 5 4 9 4 4 5 2 5 1 5 6 6 8 6 9 6 1 7 6 7 5 7 2 8 7 8 6 8 2 9 3 9 8 9 3 10 4 10 9 10 4 11 0 11 5 11 1 12 0 12 4 12 4 13 3 13 2 13 9 14 5 14 6 14 6 15 7 15 8 15</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="Scene">
+      <node id="canard_right_col" name="canard_right_col" type="NODE">
+        <matrix sid="transform">1 0 0 0.5773775 0 1 0 -0.3697302 0 0 1 0.4021647 0 0 0 1</matrix>
+        <instance_geometry url="#canard_right_col-mesh" name="canard_right_col">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="collision-material" target="#collision-material"/>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#Scene"/>
+  </scene>
+</COLLADA>

@@ -1,0 +1,911 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  BAYRAKTAR KIZILELMA, 1:5 scale hobby model (Gazebo Harmonic + ArduPilot)
+
+  Axes      : X forward, Y LEFT, Z up (Gazebo/ROS convention, right-hand rule), units in metres.
+  Origin    : directly below the centre of gravity, on the plane where the wheels touch the ground.
+              Placed at 0 0 0, the aircraft rests on its wheels.
+  Placement : all DAE files share one common frame; every link, visual and collision pose is 0,
+              so the parts fall into place by themselves. Pivot points and axes live only in <joint>.
+  Total     : 15.00 kg, centre of gravity (0.000, -0.000, 0.338) m
+
+  Masses and LiftDrag coefficients are estimates (derived from the planform),
+  not measured data of the real aircraft.
+-->
+<sdf version="1.9">
+  <model name="kizilelma">
+    <pose>0 0 0 0 0 0</pose>
+    <self_collide>false</self_collide>
+
+    <!-- ===================== PARTS ===================== -->
+    <!-- FUSELAGE (includes the wings and the fixed part of both vertical tails) -->
+    <link name="fuselage">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.03036 0 0.364004 0 0 0</pose>
+        <mass>11.55</mass>
+        <inertia>
+          <ixx>0.464136</ixx> <ixy>3.55249e-10</ixy> <ixz>-0.0431536</ixz>
+          <iyy>4.50796</iyy> <iyz>-4.13112e-12</iyz> <izz>4.86781</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://kizilelma/meshes/visual/fuselage.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>model://kizilelma/meshes/collision/fuselage_col.dae</uri></mesh></geometry>
+        <surface><friction><ode><mu>0.4</mu><mu2>0.4</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <!-- LEFT CANARD (all-moving) -->
+    <link name="canard_left">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.577377 0.36973 0.402165 0 0 0</pose>
+        <mass>0.15</mass>
+        <inertia>
+          <ixx>0.000529503</ixx> <ixy>0.000302032</ixy> <ixz>4.78371e-05</ixz>
+          <iyy>0.000427799</iyy> <iyz>-8.1537e-05</iyz> <izz>0.000929689</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://kizilelma/meshes/visual/canard_left.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>model://kizilelma/meshes/collision/canard_left_col.dae</uri></mesh></geometry>
+        <surface><friction><ode><mu>0.4</mu><mu2>0.4</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <!-- RIGHT CANARD (all-moving) -->
+    <link name="canard_right">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.577377 -0.36973 0.402165 0 0 0</pose>
+        <mass>0.15</mass>
+        <inertia>
+          <ixx>0.000529503</ixx> <ixy>-0.000302032</ixy> <ixz>4.78371e-05</ixz>
+          <iyy>0.000427799</iyy> <iyz>8.1537e-05</iyz> <izz>0.000929689</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://kizilelma/meshes/visual/canard_right.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>model://kizilelma/meshes/collision/canard_right_col.dae</uri></mesh></geometry>
+        <surface><friction><ode><mu>0.4</mu><mu2>0.4</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <!-- LEFT FLAP (inboard surface, used as an elevon by ArduPilot) -->
+    <link name="flap_left">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.754952 0.464198 0.391491 0 0 0</pose>
+        <mass>0.18</mass>
+        <inertia>
+          <ixx>0.0011903</ixx> <ixy>-0.000149235</ixy> <ixz>2.42092e-06</ixz>
+          <iyy>0.000285482</iyy> <iyz>-4.98292e-07</iyz> <izz>0.00146907</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://kizilelma/meshes/visual/flap_left.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>model://kizilelma/meshes/collision/flap_left_col.dae</uri></mesh></geometry>
+        <surface><friction><ode><mu>0.4</mu><mu2>0.4</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <!-- RIGHT FLAP (inboard surface, used as an elevon by ArduPilot) -->
+    <link name="flap_right">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.754952 -0.464198 0.391491 0 0 0</pose>
+        <mass>0.18</mass>
+        <inertia>
+          <ixx>0.0011903</ixx> <ixy>0.000149235</ixy> <ixz>2.42092e-06</ixz>
+          <iyy>0.000285482</iyy> <iyz>4.98292e-07</iyz> <izz>0.00146907</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://kizilelma/meshes/visual/flap_right.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>model://kizilelma/meshes/collision/flap_right_col.dae</uri></mesh></geometry>
+        <surface><friction><ode><mu>0.4</mu><mu2>0.4</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <!-- LEFT AILERON -->
+    <link name="aileron_left">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.716826 0.766556 0.391513 0 0 0</pose>
+        <mass>0.14</mass>
+        <inertia>
+          <ixx>0.00126012</ixx> <ixy>-0.000158167</ixy> <ixz>1.07276e-06</ixz>
+          <iyy>0.000126626</iyy> <iyz>-1.60116e-07</iyz> <izz>0.00138349</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://kizilelma/meshes/visual/aileron_left.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>model://kizilelma/meshes/collision/aileron_left_col.dae</uri></mesh></geometry>
+        <surface><friction><ode><mu>0.4</mu><mu2>0.4</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <!-- RIGHT AILERON -->
+    <link name="aileron_right">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.716826 -0.766556 0.391513 0 0 0</pose>
+        <mass>0.14</mass>
+        <inertia>
+          <ixx>0.00126012</ixx> <ixy>0.000158167</ixy> <ixz>1.07276e-06</ixz>
+          <iyy>0.000126626</iyy> <iyz>1.60116e-07</iyz> <izz>0.00138349</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://kizilelma/meshes/visual/aileron_right.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>model://kizilelma/meshes/collision/aileron_right_col.dae</uri></mesh></geometry>
+        <surface><friction><ode><mu>0.4</mu><mu2>0.4</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <!-- LEFT RUDDER -->
+    <link name="rudder_left">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-1.170782 0.32001 0.554831 0 0 0</pose>
+        <mass>0.12</mass>
+        <inertia>
+          <ixx>0.00107904</ixx> <ixy>1.83764e-05</ixy> <ixz>3.18289e-05</ixz>
+          <iyy>0.000895994</iyy> <iyz>-0.000466642</iyz> <izz>0.000357162</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://kizilelma/meshes/visual/rudder_left.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>model://kizilelma/meshes/collision/rudder_left_col.dae</uri></mesh></geometry>
+        <surface><friction><ode><mu>0.4</mu><mu2>0.4</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <!-- RIGHT RUDDER -->
+    <link name="rudder_right">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-1.170782 -0.32001 0.554831 0 0 0</pose>
+        <mass>0.12</mass>
+        <inertia>
+          <ixx>0.00107904</ixx> <ixy>-1.83764e-05</ixy> <ixz>3.18289e-05</ixz>
+          <iyy>0.000895994</iyy> <iyz>0.000466642</iyz> <izz>0.000357162</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://kizilelma/meshes/visual/rudder_right.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>model://kizilelma/meshes/collision/rudder_right_col.dae</uri></mesh></geometry>
+        <surface><friction><ode><mu>0.4</mu><mu2>0.4</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <!-- NOSE LANDING GEAR STRUT (retractable) -->
+    <link name="nose_gear_strut">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.914603 0 0.232814 0 0 0</pose>
+        <mass>0.3</mass>
+        <inertia>
+          <ixx>0.000800774</ixx> <ixy>0</ixy> <ixz>2.3454e-05</ixz>
+          <iyy>0.000864648</iyy> <iyz>1.0011e-12</iyz> <izz>0.000107497</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://kizilelma/meshes/visual/nose_gear_strut.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>model://kizilelma/meshes/collision/nose_gear_strut_col.dae</uri></mesh></geometry>
+        <surface><friction><ode><mu>0.4</mu><mu2>0.4</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <!-- NOSE WHEEL FORK (steerable) -->
+    <link name="nose_gear_fork">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.909837 0 0.091033 0 0 0</pose>
+        <mass>0.15</mass>
+        <inertia>
+          <ixx>0.000157034</ixx> <ixy>0</ixy> <ixz>-4.04537e-06</ixz>
+          <iyy>0.000135257</iyy> <iyz>-1.32555e-12</iyz> <izz>3.22109e-05</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://kizilelma/meshes/visual/nose_gear_fork.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>model://kizilelma/meshes/collision/nose_gear_fork_col.dae</uri></mesh></geometry>
+        <surface><friction><ode><mu>0.4</mu><mu2>0.4</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <!-- NOSE WHEEL -->
+    <link name="nose_wheel">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.908 0 0.042 0 0 0</pose>
+        <mass>0.15</mass>
+        <inertia>
+          <ixx>8.04906e-05</ixx> <ixy>0</ixy> <ixz>0</ixz>
+          <iyy>0.000148074</iyy> <iyz>0</iyz> <izz>8.04906e-05</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://kizilelma/meshes/visual/nose_wheel.dae</uri></mesh></geometry>
+      </visual>
+      <!-- the wheel collision is a cylinder so that it rolls smoothly (meshes/collision/nose_wheel_col.dae is also available) -->
+      <collision name="collision">
+        <pose>0.908 0 0.042 1.5707963 0 0</pose>
+        <geometry><cylinder><radius>0.042</radius><length>0.027</length></cylinder></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <!-- LEFT MAIN GEAR STRUT (retractable) -->
+    <link name="main_gear_left">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.104723 0.209266 0.200743 0 0 0</pose>
+        <mass>0.45</mass>
+        <inertia>
+          <ixx>0.00324552</ixx> <ixy>0.00013879</ixy> <ixz>-0.000402158</ixz>
+          <iyy>0.00305318</iyy> <iyz>0.00104792</iyz> <izz>0.000663296</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://kizilelma/meshes/visual/main_gear_left.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>model://kizilelma/meshes/collision/main_gear_left_col.dae</uri></mesh></geometry>
+        <surface><friction><ode><mu>0.4</mu><mu2>0.4</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <!-- RIGHT MAIN GEAR STRUT (retractable) -->
+    <link name="main_gear_right">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.104723 -0.209266 0.200743 0 0 0</pose>
+        <mass>0.45</mass>
+        <inertia>
+          <ixx>0.00324552</ixx> <ixy>-0.00013879</ixy> <ixz>-0.000402158</ixz>
+          <iyy>0.00305318</iyy> <iyz>-0.00104792</iyz> <izz>0.000663296</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://kizilelma/meshes/visual/main_gear_right.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <geometry><mesh><uri>model://kizilelma/meshes/collision/main_gear_right_col.dae</uri></mesh></geometry>
+        <surface><friction><ode><mu>0.4</mu><mu2>0.4</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <!-- LEFT MAIN WHEEL -->
+    <link name="main_wheel_left">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.122 0.294 0.056 0 0 0</pose>
+        <mass>0.3</mass>
+        <inertia>
+          <ixx>0.000285263</ixx> <ixy>0</ixy> <ixz>0</ixz>
+          <iyy>0.000527148</iyy> <iyz>0</iyz> <izz>0.000285263</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://kizilelma/meshes/visual/main_wheel_left.dae</uri></mesh></geometry>
+      </visual>
+      <!-- the wheel collision is a cylinder so that it rolls smoothly (meshes/collision/main_wheel_left_col.dae is also available) -->
+      <collision name="collision">
+        <pose>-0.122 0.294 0.056 1.5707963 0 0</pose>
+        <geometry><cylinder><radius>0.056</radius><length>0.035</length></cylinder></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <!-- RIGHT MAIN WHEEL -->
+    <link name="main_wheel_right">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.122 -0.294 0.056 0 0 0</pose>
+        <mass>0.3</mass>
+        <inertia>
+          <ixx>0.000285263</ixx> <ixy>0</ixy> <ixz>0</ixz>
+          <iyy>0.000527148</iyy> <iyz>0</iyz> <izz>0.000285263</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://kizilelma/meshes/visual/main_wheel_right.dae</uri></mesh></geometry>
+      </visual>
+      <!-- the wheel collision is a cylinder so that it rolls smoothly (meshes/collision/main_wheel_right_col.dae is also available) -->
+      <collision name="collision">
+        <pose>-0.122 -0.294 0.056 1.5707963 0 0</pose>
+        <geometry><cylinder><radius>0.056</radius><length>0.035</length></cylinder></geometry>
+        <surface><friction><ode><mu>0.9</mu><mu2>0.9</mu2></ode></friction></surface>
+      </collision>
+    </link>
+    <!-- ENGINE: a small invisible fan. The Thruster plugin applies the thrust along this link's axis (+X). -->
+    <link name="engine">
+      <pose>-1.25 0 0.355 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.12</mass>
+        <inertia>
+          <ixx>0.00015</ixx> <ixy>0</ixy> <ixz>0</ixz>
+          <iyy>0.00012</iyy> <iyz>0</iyz> <izz>0.00012</izz>
+        </inertia>
+      </inertial>
+    </link>
+    <!-- IMU: at the centre of gravity -->
+    <link name="imu_link">
+      <pose>0 0 0.338 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.05</mass>
+        <inertia>
+          <ixx>2e-05</ixx> <ixy>0</ixy> <ixz>0</ixz>
+          <iyy>2e-05</iyy> <iyz>0</iyz> <izz>2e-05</izz>
+        </inertia>
+      </inertial>
+      <sensor name="imu_sensor" type="imu">
+        <pose degrees="true">0 0 0 180 0 0</pose>  <!-- ArduPilot frame: X forward, Y right, Z down -->
+        <always_on>1</always_on>
+        <update_rate>1000</update_rate>
+      </sensor>
+    </link>
+
+    <!-- ===================== JOINTS (hinges) =====================
+         Angle limits are slightly wider than the command range (surfaces are commanded +-25 degrees).
+         On the control surfaces the damping is part of the servo: maximum rotation rate = cmd_max / damping.
+         On the wheels, friction is the rolling resistance and damping is an extra resistance that grows
+         with speed (it takes the place of brakes). -->
+    <!-- + : leading edge up, nose pitches up -->
+    <joint name="canard_left_joint" type="revolute">
+      <pose relative_to="__model__">0.594 0.2904 0.3896 0 0 0</pose>
+      <parent>fuselage</parent>
+      <child>canard_left</child>
+      <axis>
+        <xyz expressed_in="__model__">0 -0.98768834 -0.15643447</xyz>
+        <limit><lower>-0.523599</lower><upper>0.523599</upper><effort>18</effort></limit>
+        <dynamics><damping>1.2</damping></dynamics>
+      </axis>
+    </joint>
+    <!-- + : leading edge up, nose pitches up -->
+    <joint name="canard_right_joint" type="revolute">
+      <pose relative_to="__model__">0.594 -0.2904 0.3896 0 0 0</pose>
+      <parent>fuselage</parent>
+      <child>canard_right</child>
+      <axis>
+        <xyz expressed_in="__model__">0 -0.98768834 0.15643447</xyz>
+        <limit><lower>-0.523599</lower><upper>0.523599</upper><effort>18</effort></limit>
+        <dynamics><damping>1.2</damping></dynamics>
+      </axis>
+    </joint>
+    <!-- + : trailing edge down, lift increases -->
+    <joint name="flap_left_joint" type="revolute">
+      <pose relative_to="__model__">-0.70489 0.476 0.392 0 0 0</pose>
+      <parent>fuselage</parent>
+      <child>flap_left</child>
+      <axis>
+        <xyz expressed_in="__model__">-0.08159958 -0.99666519 0</xyz>
+        <limit><lower>-0.523599</lower><upper>0.698132</upper><effort>18</effort></limit>
+        <dynamics><damping>1.2</damping></dynamics>
+      </axis>
+    </joint>
+    <!-- + : trailing edge down, lift increases -->
+    <joint name="flap_right_joint" type="revolute">
+      <pose relative_to="__model__">-0.70489 -0.476 0.392 0 0 0</pose>
+      <parent>fuselage</parent>
+      <child>flap_right</child>
+      <axis>
+        <xyz expressed_in="__model__">0.08159958 -0.99666519 0</xyz>
+        <limit><lower>-0.523599</lower><upper>0.698132</upper><effort>18</effort></limit>
+        <dynamics><damping>1.2</damping></dynamics>
+      </axis>
+    </joint>
+    <!-- + : trailing edge down, lift increases -->
+    <joint name="aileron_left_joint" type="revolute">
+      <pose relative_to="__model__">-0.679182 0.79 0.392 0 0 0</pose>
+      <parent>fuselage</parent>
+      <child>aileron_left</child>
+      <axis>
+        <xyz expressed_in="__model__">-0.08159958 -0.99666519 0</xyz>
+        <limit><lower>-0.523599</lower><upper>0.523599</upper><effort>18</effort></limit>
+        <dynamics><damping>1.2</damping></dynamics>
+      </axis>
+    </joint>
+    <!-- + : trailing edge down, lift increases -->
+    <joint name="aileron_right_joint" type="revolute">
+      <pose relative_to="__model__">-0.679182 -0.79 0.392 0 0 0</pose>
+      <parent>fuselage</parent>
+      <child>aileron_right</child>
+      <axis>
+        <xyz expressed_in="__model__">0.08159958 -0.99666519 0</xyz>
+        <limit><lower>-0.523599</lower><upper>0.523599</upper><effort>18</effort></limit>
+        <dynamics><damping>1.2</damping></dynamics>
+      </axis>
+    </joint>
+    <!-- + : trailing edge to the right, nose yaws right -->
+    <joint name="rudder_left_joint" type="revolute">
+      <pose relative_to="__model__">-1.130726 0.239 0.414517 0 0 0</pose>
+      <parent>fuselage</parent>
+      <child>rudder_left</child>
+      <axis>
+        <xyz expressed_in="__model__">-0.02792541 0.499805 0.86568766</xyz>
+        <limit><lower>-0.523599</lower><upper>0.523599</upper><effort>18</effort></limit>
+        <dynamics><damping>1.2</damping></dynamics>
+      </axis>
+    </joint>
+    <!-- + : trailing edge to the right, nose yaws right -->
+    <joint name="rudder_right_joint" type="revolute">
+      <pose relative_to="__model__">-1.130726 -0.239 0.414517 0 0 0</pose>
+      <parent>fuselage</parent>
+      <child>rudder_right</child>
+      <axis>
+        <xyz expressed_in="__model__">-0.02792541 -0.499805 0.86568766</xyz>
+        <limit><lower>-0.523599</lower><upper>0.523599</upper><effort>18</effort></limit>
+        <dynamics><damping>1.2</damping></dynamics>
+      </axis>
+    </joint>
+    <!-- 0 = extended, 1.763 rad = retracted (folds forward) -->
+    <joint name="nose_gear_strut_joint" type="revolute">
+      <pose relative_to="__model__">0.922 0 0.3 0 0 0</pose>
+      <parent>fuselage</parent>
+      <child>nose_gear_strut</child>
+      <axis>
+        <xyz expressed_in="__model__">0 -1 0</xyz>
+        <limit><lower>-0.03</lower><upper>1.792783</upper><effort>200</effort></limit>
+        <dynamics><damping>0.5</damping></dynamics>
+      </axis>
+    </joint>
+    <!-- + : steers right -->
+    <joint name="nose_gear_fork_joint" type="revolute">
+      <pose relative_to="__model__">0.9136 0 0.1452 0 0 0</pose>
+      <parent>nose_gear_strut</parent>
+      <child>nose_gear_fork</child>
+      <axis>
+        <xyz expressed_in="__model__">-0.05418385 0 -0.99853098</xyz>
+        <limit><lower>-0.698132</lower><upper>0.698132</upper><effort>12</effort></limit>
+        <dynamics><damping>1.2</damping></dynamics>
+      </axis>
+    </joint>
+    <!-- 0 = extended, 1.746 rad = retracted (folds forward and inward) -->
+    <joint name="main_gear_left_joint" type="revolute">
+      <pose relative_to="__model__">-0.102 0.172 0.3 0 0 0</pose>
+      <parent>fuselage</parent>
+      <child>main_gear_left</child>
+      <axis>
+        <xyz expressed_in="__model__">-0.25114741 -0.93811477 -0.23846523</xyz>
+        <limit><lower>-0.03</lower><upper>1.775788</upper><effort>200</effort></limit>
+        <dynamics><damping>0.5</damping></dynamics>
+      </axis>
+    </joint>
+    <!-- 0 = extended, 1.746 rad = retracted (folds forward and inward) -->
+    <joint name="main_gear_right_joint" type="revolute">
+      <pose relative_to="__model__">-0.102 -0.172 0.3 0 0 0</pose>
+      <parent>fuselage</parent>
+      <child>main_gear_right</child>
+      <axis>
+        <xyz expressed_in="__model__">0.25114741 -0.93811477 0.23846523</xyz>
+        <limit><lower>-0.03</lower><upper>1.775788</upper><effort>200</effort></limit>
+        <dynamics><damping>0.5</damping></dynamics>
+      </axis>
+    </joint>
+    <!-- + : rolling forward -->
+    <joint name="nose_wheel_joint" type="revolute">
+      <pose relative_to="__model__">0.908 0 0.042 0 0 0</pose>
+      <parent>nose_gear_fork</parent>
+      <child>nose_wheel</child>
+      <axis>
+        <xyz expressed_in="__model__">0 1 0</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><damping>0.0005</damping> <friction>0.012</friction></dynamics>
+      </axis>
+    </joint>
+    <!-- + : rolling forward -->
+    <joint name="main_wheel_left_joint" type="revolute">
+      <pose relative_to="__model__">-0.122 0.294 0.056 0 0 0</pose>
+      <parent>main_gear_left</parent>
+      <child>main_wheel_left</child>
+      <axis>
+        <xyz expressed_in="__model__">0 1 0</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><damping>0.0015</damping> <friction>0.06</friction></dynamics>
+      </axis>
+    </joint>
+    <!-- + : rolling forward -->
+    <joint name="main_wheel_right_joint" type="revolute">
+      <pose relative_to="__model__">-0.122 -0.294 0.056 0 0 0</pose>
+      <parent>main_gear_right</parent>
+      <child>main_wheel_right</child>
+      <axis>
+        <xyz expressed_in="__model__">0 1 0</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper></limit>
+        <dynamics><damping>0.0015</damping> <friction>0.06</friction></dynamics>
+      </axis>
+    </joint>
+    <joint name="engine_joint" type="revolute">
+      <parent>fuselage</parent>
+      <child>engine</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit><lower>-1e16</lower><upper>1e16</upper><effort>0.5</effort></limit>
+      </axis>
+    </joint>
+    <joint name="imu_joint" type="fixed">
+      <parent>fuselage</parent>
+      <child>imu_link</child>
+    </joint>
+
+    <!-- ===================== AERODYNAMICS (LiftDrag) =====================
+         cp, forward and upward are expressed in the link frame; all link poses are 0, so this is the model frame.
+         Control surfaces use cla=0: they only produce the extra force caused by their deflection
+         (control_joint_rad_to_cl). -->
+    <!-- wing_inner_left: wing strip (fuselage centreline to flap tip), cp at about a quarter of the mean chord -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>fuselage</link_name>
+      <air_density>1.225</air_density>
+      <area>0.63094</area>
+      <cp>-0.0403 0.3211 0.392</cp>
+      <forward>1 0 0</forward> <upward>0 0 1</upward>
+      <a0>0.03</a0> <cla>3</cla> <cda>0.2</cda> <cma>0</cma>
+      <alpha_stall>0.36</alpha_stall> <cla_stall>-0.6</cla_stall> <cda_stall>1.2</cda_stall> <cma_stall>0</cma_stall>
+    </plugin>
+    <!-- wing_inner_right: wing strip (fuselage centreline to flap tip), cp at about a quarter of the mean chord -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>fuselage</link_name>
+      <air_density>1.225</air_density>
+      <area>0.63094</area>
+      <cp>-0.0403 -0.3211 0.392</cp>
+      <forward>1 0 0</forward> <upward>0 0 1</upward>
+      <a0>0.03</a0> <cla>3</cla> <cda>0.2</cda> <cma>0</cma>
+      <alpha_stall>0.36</alpha_stall> <cla_stall>-0.6</cla_stall> <cda_stall>1.2</cda_stall> <cma_stall>0</cma_stall>
+    </plugin>
+    <!-- wing_outer_left: wing strip (flap tip to wing tip), cp at about a quarter of the mean chord -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>fuselage</link_name>
+      <air_density>1.225</air_density>
+      <area>0.14293</area>
+      <cp>-0.4581 0.7755 0.392</cp>
+      <forward>1 0 0</forward> <upward>0 0 1</upward>
+      <a0>0.03</a0> <cla>3</cla> <cda>0.2</cda> <cma>0</cma>
+      <alpha_stall>0.36</alpha_stall> <cla_stall>-0.6</cla_stall> <cda_stall>1.2</cda_stall> <cma_stall>0</cma_stall>
+    </plugin>
+    <!-- wing_outer_right: wing strip (flap tip to wing tip), cp at about a quarter of the mean chord -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>fuselage</link_name>
+      <air_density>1.225</air_density>
+      <area>0.14293</area>
+      <cp>-0.4581 -0.7755 0.392</cp>
+      <forward>1 0 0</forward> <upward>0 0 1</upward>
+      <a0>0.03</a0> <cla>3</cla> <cda>0.2</cda> <cma>0</cma>
+      <alpha_stall>0.36</alpha_stall> <cla_stall>-0.6</cla_stall> <cda_stall>1.2</cda_stall> <cma_stall>0</cma_stall>
+    </plugin>
+    <!-- canard_left: cp on the hinge axis, so the servo load stays small -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>canard_left</link_name>
+      <air_density>1.225</air_density>
+      <area>0.0334</area>
+      <cp>0.594 0.3852 0.4046</cp>
+      <forward>1 0 0</forward> <upward>0 -0.15643 0.98769</upward>
+      <a0>0</a0> <cla>3.2</cla> <cda>0.2</cda> <cma>0</cma>
+      <alpha_stall>0.45</alpha_stall> <cla_stall>-1</cla_stall> <cda_stall>1.2</cda_stall> <cma_stall>0</cma_stall>
+    </plugin>
+    <!-- canard_right: cp on the hinge axis, so the servo load stays small -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>canard_right</link_name>
+      <air_density>1.225</air_density>
+      <area>0.0334</area>
+      <cp>0.594 -0.3852 0.4046</cp>
+      <forward>1 0 0</forward> <upward>0 0.15643 0.98769</upward>
+      <a0>0</a0> <cla>3.2</cla> <cda>0.2</cda> <cma>0</cma>
+      <alpha_stall>0.45</alpha_stall> <cla_stall>-1</cla_stall> <cda_stall>1.2</cda_stall> <cma_stall>0</cma_stall>
+    </plugin>
+    <!-- flap_left: extra lift from the deflection, cp at the hinge -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>flap_left</link_name>
+      <air_density>1.225</air_density>
+      <area>0.044</area>
+      <cp>-0.7049 0.476 0.392</cp>
+      <forward>1 0 0</forward> <upward>0 0 1</upward>
+      <a0>0</a0> <cla>0</cla> <cda>0.35</cda> <cma>0</cma>
+      <alpha_stall>1.2</alpha_stall> <cla_stall>0</cla_stall> <cda_stall>0.35</cda_stall> <cma_stall>0</cma_stall>
+      <control_joint_name>flap_left_joint</control_joint_name> <control_joint_rad_to_cl>4.1</control_joint_rad_to_cl>
+    </plugin>
+    <!-- flap_right: extra lift from the deflection, cp at the hinge -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>flap_right</link_name>
+      <air_density>1.225</air_density>
+      <area>0.044</area>
+      <cp>-0.7049 -0.476 0.392</cp>
+      <forward>1 0 0</forward> <upward>0 0 1</upward>
+      <a0>0</a0> <cla>0</cla> <cda>0.35</cda> <cma>0</cma>
+      <alpha_stall>1.2</alpha_stall> <cla_stall>0</cla_stall> <cda_stall>0.35</cda_stall> <cma_stall>0</cma_stall>
+      <control_joint_name>flap_right_joint</control_joint_name> <control_joint_rad_to_cl>4.1</control_joint_rad_to_cl>
+    </plugin>
+    <!-- aileron_left: extra lift from the deflection, cp at the hinge -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>aileron_left</link_name>
+      <air_density>1.225</air_density>
+      <area>0.0326</area>
+      <cp>-0.6792 0.79 0.392</cp>
+      <forward>1 0 0</forward> <upward>0 0 1</upward>
+      <a0>0</a0> <cla>0</cla> <cda>0.35</cda> <cma>0</cma>
+      <alpha_stall>1.2</alpha_stall> <cla_stall>0</cla_stall> <cda_stall>0.35</cda_stall> <cma_stall>0</cma_stall>
+      <control_joint_name>aileron_left_joint</control_joint_name> <control_joint_rad_to_cl>6.2</control_joint_rad_to_cl>
+    </plugin>
+    <!-- aileron_right: extra lift from the deflection, cp at the hinge -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>aileron_right</link_name>
+      <air_density>1.225</air_density>
+      <area>0.0326</area>
+      <cp>-0.6792 -0.79 0.392</cp>
+      <forward>1 0 0</forward> <upward>0 0 1</upward>
+      <a0>0</a0> <cla>0</cla> <cda>0.35</cda> <cma>0</cma>
+      <alpha_stall>1.2</alpha_stall> <cla_stall>0</cla_stall> <cda_stall>0.35</cda_stall> <cma_stall>0</cma_stall>
+      <control_joint_name>aileron_right_joint</control_joint_name> <control_joint_rad_to_cl>6.2</control_joint_rad_to_cl>
+    </plugin>
+    <!-- fin_left: vertical tail canted 30 degrees -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>fuselage</link_name>
+      <air_density>1.225</air_density>
+      <area>0.12636</area>
+      <cp>-0.9531 0.3043 0.5275</cp>
+      <forward>1 0 0</forward> <upward>0 0.86603 -0.5</upward>
+      <a0>0</a0> <cla>2.1</cla> <cda>0.15</cda> <cma>0</cma>
+      <alpha_stall>0.4</alpha_stall> <cla_stall>-0.8</cla_stall> <cda_stall>1</cda_stall> <cma_stall>0</cma_stall>
+    </plugin>
+    <!-- rudder_left: extra force from the deflection, cp at the hinge -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>rudder_left</link_name>
+      <air_density>1.225</air_density>
+      <area>0.0332</area>
+      <cp>-1.1354 0.322 0.5583</cp>
+      <forward>1 0 0</forward> <upward>0 0.86603 -0.5</upward>
+      <a0>0</a0> <cla>0</cla> <cda>0.35</cda> <cma>0</cma>
+      <alpha_stall>1.2</alpha_stall> <cla_stall>0</cla_stall> <cda_stall>0.35</cda_stall> <cma_stall>0</cma_stall>
+      <control_joint_name>rudder_left_joint</control_joint_name> <control_joint_rad_to_cl>3.4</control_joint_rad_to_cl>
+    </plugin>
+    <!-- fin_right: vertical tail canted 30 degrees -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>fuselage</link_name>
+      <air_density>1.225</air_density>
+      <area>0.12636</area>
+      <cp>-0.9531 -0.3043 0.5275</cp>
+      <forward>1 0 0</forward> <upward>0 0.86603 0.5</upward>
+      <a0>0</a0> <cla>2.1</cla> <cda>0.15</cda> <cma>0</cma>
+      <alpha_stall>0.4</alpha_stall> <cla_stall>-0.8</cla_stall> <cda_stall>1</cda_stall> <cma_stall>0</cma_stall>
+    </plugin>
+    <!-- rudder_right: extra force from the deflection, cp at the hinge -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>rudder_right</link_name>
+      <air_density>1.225</air_density>
+      <area>0.0332</area>
+      <cp>-1.1354 -0.322 0.5583</cp>
+      <forward>1 0 0</forward> <upward>0 0.86603 0.5</upward>
+      <a0>0</a0> <cla>0</cla> <cda>0.35</cda> <cma>0</cma>
+      <alpha_stall>1.2</alpha_stall> <cla_stall>0</cla_stall> <cda_stall>0.35</cda_stall> <cma_stall>0</cma_stall>
+      <control_joint_name>rudder_right_joint</control_joint_name> <control_joint_rad_to_cl>3.4</control_joint_rad_to_cl>
+    </plugin>
+    <!-- nose: (destabilising) lift of the forward fuselage -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>fuselage</link_name>
+      <air_density>1.225</air_density>
+      <area>0.25</area>
+      <cp>0.85 0 0.37</cp>
+      <forward>1 0 0</forward> <upward>0 0 1</upward>
+      <a0>0</a0> <cla>0.9</cla> <cda>0</cda> <cma>0</cma>
+      <alpha_stall>0.5</alpha_stall> <cla_stall>0</cla_stall> <cda_stall>0</cda_stall> <cma_stall>0</cma_stall>
+      <radial_symmetry>true</radial_symmetry>
+    </plugin>
+    <!-- drag: parasitic drag; since a0=1, cd ~ cda and no lift is produced -->
+    <plugin filename="gz-sim-lift-drag-system" name="gz::sim::systems::LiftDrag">
+      <link_name>fuselage</link_name>
+      <air_density>1.225</air_density>
+      <area>1.55</area>
+      <cp>0 0 0.36</cp>
+      <forward>1 0 0</forward> <upward>0 0 1</upward>
+      <a0>1</a0> <cla>0</cla> <cda>0.03</cda> <cma>0</cma>
+      <alpha_stall>2</alpha_stall> <cla_stall>0</cla_stall> <cda_stall>0</cda_stall> <cma_stall>0</cma_stall>
+    </plugin>
+
+    <!-- ===================== SERVOS =====================
+         Control surfaces and nose wheel steering: torque = p_gain * (command - angle), at most cmd_max (N.m).
+           Do NOT enable use_velocity_commands on these: under air load the surface gets stuck at its angle limit.
+         Landing gear struts: use_velocity_commands is enabled on purpose, cmd_max = retraction speed (rad/s).
+           This way the strut holds as firmly as a mechanical lock.
+         Manual test (without ArduPilot connected):
+           gz topic -t /kizilelma/flap_left -m gz.msgs.Double -p 'data: 0.4'          (radians) -->
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>canard_left_joint</joint_name>
+      <topic>/kizilelma/canard_left</topic>
+      <p_gain>60</p_gain> <i_gain>0</i_gain> <d_gain>0</d_gain>
+      <cmd_max>9</cmd_max> <cmd_min>-9</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>canard_right_joint</joint_name>
+      <topic>/kizilelma/canard_right</topic>
+      <p_gain>60</p_gain> <i_gain>0</i_gain> <d_gain>0</d_gain>
+      <cmd_max>9</cmd_max> <cmd_min>-9</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>flap_left_joint</joint_name>
+      <topic>/kizilelma/flap_left</topic>
+      <p_gain>60</p_gain> <i_gain>0</i_gain> <d_gain>0</d_gain>
+      <cmd_max>9</cmd_max> <cmd_min>-9</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>flap_right_joint</joint_name>
+      <topic>/kizilelma/flap_right</topic>
+      <p_gain>60</p_gain> <i_gain>0</i_gain> <d_gain>0</d_gain>
+      <cmd_max>9</cmd_max> <cmd_min>-9</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>aileron_left_joint</joint_name>
+      <topic>/kizilelma/aileron_left</topic>
+      <p_gain>60</p_gain> <i_gain>0</i_gain> <d_gain>0</d_gain>
+      <cmd_max>9</cmd_max> <cmd_min>-9</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>aileron_right_joint</joint_name>
+      <topic>/kizilelma/aileron_right</topic>
+      <p_gain>60</p_gain> <i_gain>0</i_gain> <d_gain>0</d_gain>
+      <cmd_max>9</cmd_max> <cmd_min>-9</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>rudder_left_joint</joint_name>
+      <topic>/kizilelma/rudder_left</topic>
+      <p_gain>60</p_gain> <i_gain>0</i_gain> <d_gain>0</d_gain>
+      <cmd_max>9</cmd_max> <cmd_min>-9</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>rudder_right_joint</joint_name>
+      <topic>/kizilelma/rudder_right</topic>
+      <p_gain>60</p_gain> <i_gain>0</i_gain> <d_gain>0</d_gain>
+      <cmd_max>9</cmd_max> <cmd_min>-9</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>nose_gear_strut_joint</joint_name>
+      <topic>/kizilelma/nose_gear_strut</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.7</cmd_max> <cmd_min>-0.7</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>nose_gear_fork_joint</joint_name>
+      <topic>/kizilelma/nose_gear_fork</topic>
+      <p_gain>60</p_gain> <i_gain>0</i_gain> <d_gain>0</d_gain>
+      <cmd_max>6</cmd_max> <cmd_min>-6</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>main_gear_left_joint</joint_name>
+      <topic>/kizilelma/main_gear_left</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.7</cmd_max> <cmd_min>-0.7</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>main_gear_right_joint</joint_name>
+      <topic>/kizilelma/main_gear_right</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <cmd_max>0.7</cmd_max> <cmd_min>-0.7</cmd_min>
+    </plugin>
+
+    <!-- ===================== ENGINE =====================
+         Manual test: gz topic -t /model/kizilelma/joint/engine_joint/cmd_thrust -m gz.msgs.Double -p 'data: 30'   (newtons) -->
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+      <namespace>kizilelma</namespace>
+      <joint_name>engine_joint</joint_name>
+      <velocity_control>true</velocity_control>
+      <fluid_density>1.225</fluid_density>
+      <propeller_diameter>0.2</propeller_diameter>
+      <thrust_coefficient>0.6</thrust_coefficient>
+      <max_thrust_cmd>90</max_thrust_cmd>
+      <min_thrust_cmd>0</min_thrust_cmd>
+    </plugin>
+
+    <!-- To publish the joint angles on a topic, add this plugin here (it slows the simulation down by about 10 percent):
+         filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher" -->
+
+    <!-- ===================== ARDUPILOT ===================== -->
+    <plugin name="ArduPilotPlugin" filename="ArduPilotPlugin">
+      <fdm_addr>127.0.0.1</fdm_addr>
+      <fdm_port_in>9002</fdm_port_in>
+      <connectionTimeoutMaxCount>5</connectionTimeoutMaxCount>
+      <lock_step>1</lock_step>
+      <!-- model frame X forward, Y left, Z up: rotate 180 degrees about X to get the ArduPilot body frame (X forward, Y right, Z down) -->
+      <modelXYZToAirplaneXForwardZDown degrees="true">0 0 0 180 0 0</modelXYZToAirplaneXForwardZDown>
+      <gazeboXYZToNED degrees="true">0 0 0 180 0 90</gazeboXYZToNED>
+      <imuName>imu_link::imu_sensor</imuName>
+      <!-- angle = multiplier * ((PWM - 1100) / 800 + offset) -->
+      <!-- SERVO1  ailerons (FUNCTION 4) -->
+      <control channel="0">
+        <jointName>aileron_left_joint</jointName>
+        <type>COMMAND</type> <useForce>0</useForce> <cmd_topic>/kizilelma/aileron_left</cmd_topic>
+        <multiplier>0.872665</multiplier> <offset>-0.5</offset>
+        <servo_min>1100</servo_min> <servo_max>1900</servo_max>
+      </control>
+      <control channel="0">
+        <jointName>aileron_right_joint</jointName>
+        <type>COMMAND</type> <useForce>0</useForce> <cmd_topic>/kizilelma/aileron_right</cmd_topic>
+        <multiplier>-0.872665</multiplier> <offset>-0.5</offset>
+        <servo_min>1100</servo_min> <servo_max>1900</servo_max>
+      </control>
+      <!-- SERVO2  canards (FUNCTION 19, elevator) -->
+      <control channel="1">
+        <jointName>canard_left_joint</jointName>
+        <type>COMMAND</type> <useForce>0</useForce> <cmd_topic>/kizilelma/canard_left</cmd_topic>
+        <multiplier>0.872665</multiplier> <offset>-0.5</offset>
+        <servo_min>1100</servo_min> <servo_max>1900</servo_max>
+      </control>
+      <control channel="1">
+        <jointName>canard_right_joint</jointName>
+        <type>COMMAND</type> <useForce>0</useForce> <cmd_topic>/kizilelma/canard_right</cmd_topic>
+        <multiplier>0.872665</multiplier> <offset>-0.5</offset>
+        <servo_min>1100</servo_min> <servo_max>1900</servo_max>
+      </control>
+      <!-- SERVO3  engine thrust in newtons (FUNCTION 70) -->
+      <control channel="2">
+        <jointName>engine_joint</jointName>
+        <type>COMMAND</type> <useForce>0</useForce> <cmd_topic>/model/kizilelma/joint/engine_joint/cmd_thrust</cmd_topic>
+        <multiplier>90</multiplier> <offset>0</offset>
+        <servo_min>1100</servo_min> <servo_max>1900</servo_max>
+      </control>
+      <!-- SERVO4  rudders (FUNCTION 21) -->
+      <control channel="3">
+        <jointName>rudder_left_joint</jointName>
+        <type>COMMAND</type> <useForce>0</useForce> <cmd_topic>/kizilelma/rudder_left</cmd_topic>
+        <multiplier>0.872665</multiplier> <offset>-0.5</offset>
+        <servo_min>1100</servo_min> <servo_max>1900</servo_max>
+      </control>
+      <control channel="3">
+        <jointName>rudder_right_joint</jointName>
+        <type>COMMAND</type> <useForce>0</useForce> <cmd_topic>/kizilelma/rudder_right</cmd_topic>
+        <multiplier>0.872665</multiplier> <offset>-0.5</offset>
+        <servo_min>1100</servo_min> <servo_max>1900</servo_max>
+      </control>
+      <!-- SERVO5  left flap = left elevon (FUNCTION 77) -->
+      <control channel="4">
+        <jointName>flap_left_joint</jointName>
+        <type>COMMAND</type> <useForce>0</useForce> <cmd_topic>/kizilelma/flap_left</cmd_topic>
+        <multiplier>-0.872665</multiplier> <offset>-0.5</offset>
+        <servo_min>1100</servo_min> <servo_max>1900</servo_max>
+      </control>
+      <!-- SERVO6  right flap = right elevon (FUNCTION 78) -->
+      <control channel="5">
+        <jointName>flap_right_joint</jointName>
+        <type>COMMAND</type> <useForce>0</useForce> <cmd_topic>/kizilelma/flap_right</cmd_topic>
+        <multiplier>-0.872665</multiplier> <offset>-0.5</offset>
+        <servo_min>1100</servo_min> <servo_max>1900</servo_max>
+      </control>
+      <!-- SERVO7  nose wheel steering (FUNCTION 26) -->
+      <control channel="6">
+        <jointName>nose_gear_fork_joint</jointName>
+        <type>COMMAND</type> <useForce>0</useForce> <cmd_topic>/kizilelma/nose_gear_fork</cmd_topic>
+        <multiplier>1.047198</multiplier> <offset>-0.5</offset>
+        <servo_min>1100</servo_min> <servo_max>1900</servo_max>
+      </control>
+      <!-- SERVO8  landing gear (FUNCTION 29): 1900 = extended, 1100 = retracted -->
+      <control channel="7">
+        <jointName>nose_gear_strut_joint</jointName>
+        <type>COMMAND</type> <useForce>0</useForce> <cmd_topic>/kizilelma/nose_gear_strut</cmd_topic>
+        <multiplier>-1.762783</multiplier> <offset>-1</offset>
+        <servo_min>1100</servo_min> <servo_max>1900</servo_max>
+      </control>
+      <control channel="7">
+        <jointName>main_gear_left_joint</jointName>
+        <type>COMMAND</type> <useForce>0</useForce> <cmd_topic>/kizilelma/main_gear_left</cmd_topic>
+        <multiplier>-1.745788</multiplier> <offset>-1</offset>
+        <servo_min>1100</servo_min> <servo_max>1900</servo_max>
+      </control>
+      <control channel="7">
+        <jointName>main_gear_right_joint</jointName>
+        <type>COMMAND</type> <useForce>0</useForce> <cmd_topic>/kizilelma/main_gear_right</cmd_topic>
+        <multiplier>-1.745788</multiplier> <offset>-1</offset>
+        <servo_min>1100</servo_min> <servo_max>1900</servo_max>
+      </control>
+    </plugin>
+  </model>
+</sdf>
