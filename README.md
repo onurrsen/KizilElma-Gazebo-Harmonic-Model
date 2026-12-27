@@ -10,6 +10,7 @@ for Gazebo Harmonic, fully wired for ArduPilot (ArduPlane) software-in-the-loop 
 ![SDF](https://img.shields.io/badge/SDF-1.9-6E7781)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-22.04%20LTS-E95420?logo=ubuntu&logoColor=white)
 ![Status](https://img.shields.io/badge/autonomous%20circuit-tested-2EA44F)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0A7BBB)](LICENSE)
 
 <img src="docs/images/01_front_three_quarter.png" alt="KIZILELMA 1:5 model" width="88%"/>
 
@@ -156,6 +157,7 @@ KizilElma-Gazebo-Harmonic-Model/
 │   ├── SPECIFICATIONS.md             dimensions, mass & inertia, joints, aerodynamics, channels
 │   └── images/                       renders and Gazebo screenshots
 ├── INSTALLATION.md                   installation and testing guide
+├── LICENSE                           MIT License
 └── README.md
 ```
 
@@ -179,6 +181,12 @@ This is an independent, unofficial hobby project made for simulation and educati
 affiliated with, endorsed by or connected to Baykar in any way, and it is not an official Baykar product.
 "Bayraktar" and "KIZILELMA" are names and trademarks of their respective owner and are used here only to
 identify the aircraft that the model depicts.
+
+## License
+
+Released under the [MIT License](LICENSE): you may use, modify and share the model, including in your own
+projects, as long as the copyright notice is kept. The license covers the files in this repository; it
+does not grant any rights to the "Bayraktar" or "KIZILELMA" names (see the disclaimer above).
 
 ## Author
 
